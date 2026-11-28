@@ -846,7 +846,7 @@ qboolean CG_DrawRatScoreboard(void) {
 
 	// fragged by ... line
 	if (cg.killerName[0]) {
-		s = va("%sFragged by%s %s",
+		s = va("%sfragged by%s %s",
 			       	S_COLOR_YELLOW, S_COLOR_WHITE, cg.killerName);
 		w = CG_DrawStrlen(s) * SCORECHAR_WIDTH;
 		x = (SCREEN_WIDTH - w) / 2;
@@ -877,11 +877,11 @@ qboolean CG_DrawRatScoreboard(void) {
 		int redCount = CG_CountPlayers(TEAM_RED);
 		int blueCount = CG_CountPlayers(TEAM_BLUE);
 		if (cg.teamScores[0] == cg.teamScores[1]) {
-			s = va("Teams are tied at %i", cg.teamScores[0]);
+			s = va("teams are tied at %i", cg.teamScores[0]);
 		} else if (cg.teamScores[0] >= cg.teamScores[1]) {
-			s = va("^1Red^7 leads ^1%i^7 to ^4%i", cg.teamScores[0], cg.teamScores[1]);
+			s = va("^1red^7 leads ^1%i^7 to ^4%i", cg.teamScores[0], cg.teamScores[1]);
 		} else {
-			s = va("^4Blue^7 leads ^4%i^7 to ^1%i", cg.teamScores[1], cg.teamScores[0]);
+			s = va("^4blue^7 leads ^4%i^7 to ^1%i", cg.teamScores[1], cg.teamScores[0]);
 		}
 
 		w = CG_DrawStrlen(s) * SCORECHAR_WIDTH;
@@ -917,13 +917,13 @@ qboolean CG_DrawRatScoreboard(void) {
 	}
 
 	if (cg.teamsLocked) {
-		s = "Teams locked";
+		s = "teams locked";
 		w = CG_DrawStrlen(s) * SCORETINYCHAR_WIDTH;
 		x = (SCREEN_WIDTH - w) / 2;
 		y = RATSB_HEADER - 18 + SCORETINYCHAR_HEIGHT + 1;
 		CG_DrawTinyScoreString(x, y, s, 0.6);
 	} else if (cg.teamQueueSystem) {
-		s = "Team queues enabled";
+		s = "team queues enabled";
 		w = CG_DrawStrlen(s) * SCORETINYCHAR_WIDTH;
 		x = (SCREEN_WIDTH - w) / 2;
 		y = RATSB_HEADER - 18 + SCORETINYCHAR_HEIGHT + 1;
@@ -944,34 +944,34 @@ qboolean CG_DrawRatScoreboard(void) {
 
 	// draw gametype
 	if ( cgs.gametype == GT_FFA ) {
-		s = "Free For All";
+		s = "free for all";
 	} else if ( cgs.gametype == GT_TOURNAMENT ) {
-		s = "Tournament";
+		s = "tournament";
 	} else if ( cgs.gametype == GT_TEAM ) {
-		s = "Team Deathmatch";
+		s = "team deathmatch";
 	} else if ( cgs.gametype == GT_CTF ) {
-		s = "Capture the Flag";
+		s = "capture the flag";
 	} else if ( cgs.gametype == GT_ELIMINATION ) {
-		s = "Elimination";
+		s = "elimination";
 	} else if ( cgs.gametype == GT_CTF_ELIMINATION ) {
-		s = "CTF Elimination";
+		s = "ctf elimination";
 	} else if ( cgs.gametype == GT_LMS ) {
-		s = "Last Man Standing";
+		s = "last man standing";
 	} else if ( cgs.gametype == GT_DOUBLE_D ) {
-		s = "Double Domination";
+		s = "double domination";
 	} else if ( cgs.gametype == GT_1FCTF ) {
-		s = "One Flag CTF";
+		s = "one flag ctf";
 	} else if ( cgs.gametype == GT_OBELISK ) {
-		s = "Overload";
+		s = "overload";
 	} else if ( cgs.gametype == GT_HARVESTER ) {
-		s = "Harvester";
+		s = "harvester";
           } else if ( cgs.gametype == GT_DOMINATION ) {
-		s = "Domination";
+		s = "domination";
           } else if ( cgs.gametype == GT_TREASURE_HUNTER ) {
-		s = "Treasure Hunter";
+		s = "treasure hunter";
 #ifdef WITH_MULTITOURNAMENT
           } else if ( cgs.gametype == GT_MULTITOURNAMENT ) {
-		s = "Multitournament";
+		s = "multitournament";
 #endif
 	} else {
 		s = "";
@@ -989,7 +989,7 @@ qboolean CG_DrawRatScoreboard(void) {
 	CG_DrawTinyScoreStringColor(x, y, s, color);
 
 	// draw timelimit 
-	s = va("Timelimit %i", cgs.timelimit);
+	s = va("timelimit %i", cgs.timelimit);
 	len = CG_DrawStrlen(s);
 	if (len > 20) {
 		len = 20;
@@ -1019,15 +1019,15 @@ qboolean CG_DrawRatScoreboard(void) {
 
 	if (ShowScoreboardNum() == 1) {
 		// show medals board instead of normal scoreboard
-		CG_DrawTinyScoreString(RATSB2_NAME_X, y, "Name", fade);
-		CG_DrawTinyScoreString(RATSB2_AWARDS_X, y, "Awards", fade);
+		CG_DrawTinyScoreString(RATSB2_NAME_X, y, "NAME", fade);
+		CG_DrawTinyScoreString(RATSB2_AWARDS_X, y, "AWARDS", fade);
 
 	} else if (ShowScoreboardNum() == 2) {
 		// show stats board instead of normal scoreboard
-		CG_DrawTinyScoreString(RATSB3_NAME_X, y, "Name", fade);
-		CG_DrawTinyScoreString(RATSB3_MEGA_CENTER - 1.5 * SCORETINYCHAR_WIDTH, y, "MHs", fade);
-		CG_DrawTinyScoreString(RATSB3_RA_CENTER - 1.5 * SCORETINYCHAR_WIDTH, y, "RAs", fade);
-		CG_DrawTinyScoreString(RATSB3_YA_CENTER - 1.5 * SCORETINYCHAR_WIDTH, y, "YAs", fade);
+		CG_DrawTinyScoreString(RATSB3_NAME_X, y, "NAME", fade);
+		CG_DrawTinyScoreString(RATSB3_MEGA_CENTER - 1.5 * SCORETINYCHAR_WIDTH, y, "MH", fade);
+		CG_DrawTinyScoreString(RATSB3_RA_CENTER - 1.5 * SCORETINYCHAR_WIDTH, y, "RA", fade);
+		CG_DrawTinyScoreString(RATSB3_YA_CENTER - 1.5 * SCORETINYCHAR_WIDTH, y, "YA", fade);
 	} else {
 		if (cgs.gametype == GT_TOURNAMENT
 #ifdef WITH_MULTITOURNAMENT
@@ -1038,16 +1038,16 @@ qboolean CG_DrawRatScoreboard(void) {
 		} else if (cgs.gametype == GT_CTF) {
 			CG_DrawTinyScoreString(RATSB_WL_CENTER-1.5*SCORETINYCHAR_WIDTH, y, "C/R", fade);
 		}
-		CG_DrawTinyScoreString(RATSB_SCORE_CENTER - 2.5*SCORETINYCHAR_WIDTH, y, "Score", fade);
-		CG_DrawTinyScoreString(RATSB_TIME_CENTER - 2 * SCORETINYCHAR_WIDTH, y, "Time", fade);
+		CG_DrawTinyScoreString(RATSB_SCORE_CENTER - 2.5*SCORETINYCHAR_WIDTH, y, "SCORE", fade);
+		CG_DrawTinyScoreString(RATSB_TIME_CENTER - 2 * SCORETINYCHAR_WIDTH, y, "TIME", fade);
 		CG_DrawTinyScoreString(RATSB_CNUM_CENTER - SCORETINYCHAR_WIDTH, y, "CN", fade);
-		CG_DrawTinyScoreString(RATSB_NAME_X, y, "Name", fade);
+		CG_DrawTinyScoreString(RATSB_NAME_X, y, "NAME", fade);
 		CG_DrawTinyScoreString(RATSB_KD_CENTER - 1.5 * SCORETINYCHAR_WIDTH, y, "K/D", fade);
-		CG_DrawTinyScoreString(RATSB_WEAPONS_CENTER - 2 * SCORETINYCHAR_WIDTH, y, "Weap", fade);
-		CG_DrawTinyScoreString(RATSB_DT_CENTER - 4.5 * SCORETINYCHAR_WIDTH, y, "kDG/kDT", fade);
-		CG_DrawTinyScoreString(RATSB_ACCURACY_CENTER - 1.5 * SCORETINYCHAR_WIDTH, y, "Acc", fade);
+		CG_DrawTinyScoreString(RATSB_WEAPONS_CENTER - 2 * SCORETINYCHAR_WIDTH, y, "WEAP", fade);
+		CG_DrawTinyScoreString(RATSB_DT_CENTER - 4.5 * SCORETINYCHAR_WIDTH, y, "KDG/KDT", fade);
+		CG_DrawTinyScoreString(RATSB_ACCURACY_CENTER - 1.5 * SCORETINYCHAR_WIDTH, y, "ACC", fade);
 		//CG_DrawTinyScoreString(RATSB_ACCURACY_CENTER - 1.5 * SCORETINYCHAR_WIDTH, y, "Acc", fade);
-		CG_DrawTinyScoreString(RATSB_PING_CENTER - 2 * SCORETINYCHAR_WIDTH, y, "Ping", fade);
+		CG_DrawTinyScoreString(RATSB_PING_CENTER - 2 * SCORETINYCHAR_WIDTH, y, "PING", fade);
 	}
 
 
@@ -1118,10 +1118,9 @@ qboolean CG_DrawRatScoreboard(void) {
 				color[0] = color[1] = color[2] = 1.0;
 				color[3] = fade;
 				CG_DrawTinyScoreString(SCOREBOARD_X+3, y,
-					       	va("Game %i%s", gameId,
-						       	CG_GetMtrnGameFlags(gameId) & MTRN_CSFLAG_FINISHED ? " (finished)" : ""
-							),
-					       	fade);
+            va("game %i%s", gameId,
+              CG_GetMtrnGameFlags(gameId) & MTRN_CSFLAG_FINISHED ? " (finished)" : ""),
+            fade);
 				y += SCORETINYCHAR_HEIGHT;
 
 				CG_RatTeamScoreboardGameId(y, TEAM_FREE, fade, maxClients - n1, lineHeight, qfalse, gameId);
@@ -1194,7 +1193,7 @@ static void CG_DrawClientScore( int y, score_t *score, float *color, float fade,
 	int iconx, headx;
 
 	if ( score->client < 0 || score->client >= cgs.maxclients ) {
-		Com_Printf( "Bad score->client: %i\n", score->client );
+		Com_Printf( "bad score->client: %i\n", score->client );
 		return;
 	}
 	
@@ -1434,7 +1433,7 @@ qboolean CG_DrawOldScoreboard( void ) {
 
 	// fragged by ... line
 	if ( cg.killerName[0] ) {
-		s = va("Fragged by %s", cg.killerName );
+		s = va("fragged by %s", cg.killerName );
 		w = CG_DrawStrlen( s ) * BIGCHAR_WIDTH;
 		x = ( SCREEN_WIDTH - w ) / 2;
 		y = 40;
@@ -1454,11 +1453,11 @@ qboolean CG_DrawOldScoreboard( void ) {
 		}
 	} else {
 		if ( cg.teamScores[0] == cg.teamScores[1] ) {
-			s = va("Teams are tied at %i", cg.teamScores[0] );
+			s = va("teams are tied at %i", cg.teamScores[0] );
 		} else if ( cg.teamScores[0] >= cg.teamScores[1] ) {
-			s = va("Red leads %i to %i",cg.teamScores[0], cg.teamScores[1] );
+			s = va("red leads %i to %i",cg.teamScores[0], cg.teamScores[1] );
 		} else {
-			s = va("Blue leads %i to %i",cg.teamScores[1], cg.teamScores[0] );
+			s = va("blue leads %i to %i",cg.teamScores[1], cg.teamScores[0] );
 		}
 
 		w = CG_DrawStrlen( s ) * BIGCHAR_WIDTH;
@@ -1603,7 +1602,7 @@ void CG_DrawOldTourneyScoreboard( void ) {
 	// print the mesage of the day
 	s = CG_ConfigString( CS_MOTD );
 	if ( !s[0] ) {
-		s = "Scoreboard";
+		s = "scoreboard";
 	}
 
 	// print optional title
@@ -1627,13 +1626,13 @@ void CG_DrawOldTourneyScoreboard( void ) {
 		//
 		// teamplay scoreboard
 		//
-		CG_DrawStringExt( 8, y, "Red Team", color, qtrue, qtrue, GIANT_WIDTH, GIANT_HEIGHT, 0 );
+		CG_DrawStringExt( 8, y, "red team", color, qtrue, qtrue, GIANT_WIDTH, GIANT_HEIGHT, 0 );
 		s = va("%i", cg.teamScores[0] );
 		CG_DrawStringExt( 632 - GIANT_WIDTH * strlen(s), y, s, color, qtrue, qtrue, GIANT_WIDTH, GIANT_HEIGHT, 0 );
 		
 		y += 64;
 
-		CG_DrawStringExt( 8, y, "Blue Team", color, qtrue, qtrue, GIANT_WIDTH, GIANT_HEIGHT, 0 );
+		CG_DrawStringExt( 8, y, "blue team", color, qtrue, qtrue, GIANT_WIDTH, GIANT_HEIGHT, 0 );
 		s = va("%i", cg.teamScores[1] );
 		CG_DrawStringExt( 632 - GIANT_WIDTH * strlen(s), y, s, color, qtrue, qtrue, GIANT_WIDTH, GIANT_HEIGHT, 0 );
 	} else {

@@ -2568,7 +2568,7 @@ static float CG_DrawTimeout( float y ) {
 	tens = seconds / 10;
 	seconds -= tens * 10;
 
-	s = va( "Timeout ends: %i:%i%i", mins, tens, seconds );
+	s = va( "timeout ends: %i:%i%i", mins, tens, seconds );
 	w = CG_DrawStrlen( s ) * char_width;
 
 	//CG_DrawBigString( 635 - w, y + 2, s, 1.0F);
@@ -2645,18 +2645,18 @@ static float CG_DrawLMSmode( float y ) {
 	int		w;
 
 	if(cgs.lms_mode == 0) {
-		s = va("LMS: Point/round + OT");
+		s = va("LMS: point/round + OT");
 	} else
 	if(cgs.lms_mode == 1) {
-		s = va("LMS: Point/round - OT");
+		s = va("LMS: point/round - OT");
 	} else
 	if(cgs.lms_mode == 2) {
-		s = va("LMS: Point/kill + OT");
+		s = va("LMS: point/kill + OT");
 	} else
 	if(cgs.lms_mode == 3) {
-		s = va("LMS: Point/kill - OT");
+		s = va("LMS: point/kill - OT");
 	} else
-		s = va("LMS: Unknown mode");
+		s = va("LMS: unknown mode");
 
 	w = CG_DrawStrlen( s ) * SMALLCHAR_WIDTH;
 	CG_DrawSmallString( 635 - w, y + 2, s, 1.0F);
@@ -2685,13 +2685,13 @@ static float CG_DrawCTFoneway( float y ) {
 	} else
 	if(cgs.attackingTeam == TEAM_BLUE) {
 		memcpy(color,g_color_table[ColorIndex(COLOR_BLUE)],sizeof(color));
-		s = va("Blue team on offence");
+		s = va("blue team on offence");
 	} else
 	if(cgs.attackingTeam == TEAM_RED) {
 		memcpy(color,g_color_table[ColorIndex(COLOR_RED)],sizeof(color));
-		s = va("Red team on offence");
+		s = va("red team on offence");
 	} else
-		s = va("Unknown team on offence");
+		s = va("unknown team on offence");
 
 	w = CG_DrawStrlen( s ) * SMALLCHAR_WIDTH;
 	CG_DrawSmallStringColor( 635 - w, y + 2, s, color);
@@ -2800,7 +2800,7 @@ Lots of stuff
 ****/
 	if(cg.warmup == 0)
 	{
-		st = va( "Round in: %i", sec + 1 );
+		st = va( "%i", sec + 1 );
 		if ( sec != cg.warmupCount ) {
 			cg.warmupCount = sec;
 			switch ( sec ) {
@@ -2820,19 +2820,19 @@ Lots of stuff
 		//scale = 0.45f;
 		switch ( cg.warmupCount ) {
 		case 0:
-			cw = 28;
+			cw = 10;
 			//scale = 0.54f;
 			break;
 		case 1:
-			cw = 24;
+			cw = 10;
 			//scale = 0.51f;
 			break;
 		case 2:
-			cw = 20;
+			cw = 10;
 			//scale = 0.48f;
 			break;
 		default:
-			cw = 16;
+			cw = 10;
 			//scale = 0.45f;
 			break;
 		}
@@ -2841,10 +2841,8 @@ Lots of stuff
 			//w = CG_Text_Width(s, scale, 0);
 			//CG_Text_Paint(320 - w / 2, 125, scale, colorWhite, st, 0, 0, ITEM_TEXTSTYLE_SHADOWEDMORE);
 	#else
-                
-                    w = CG_DrawStrlen( st );
-                    CG_DrawStringExt( 320 - CG_HeightToWidth(w * (float)cw/2.0), 70, st, colorWhite,
-				qfalse, qtrue, (int)CG_HeightToWidth(cw), (int)(cw * 1.5), 0 );
+      w = CG_DrawStrlen( st );
+      CG_DrawStringExt( 320 - w * cw/2, 38, st, colorWhite, qfalse, qtrue, cw, (int)(cw * 1.5), 0 );
 	#endif
 	}
 /*
@@ -2861,7 +2859,7 @@ Lots of stuff
 	if(msec>=0)
 		s = va( " %i:%i%i", mins, tens, seconds );
 	else
-		s = va( " Overtime");
+		s = va( " o/t");
 	w = CG_DrawStrlen( s ) * CG_HeightToWidth(BIGCHAR_WIDTH);
 	
 	CG_DrawStringExt( 635 -w , y + 2, s, color, qtrue, qtrue, CG_HeightToWidth(BIGCHAR_WIDTH), BIGCHAR_HEIGHT, 0 );
@@ -2897,11 +2895,11 @@ static float CG_DrawTreasureHuntTimer( float y ) {
 	switch (cgs.th_phase) {
 		case TH_INIT:
 		case TH_HIDE:
-			phase = "Hiding";
+			phase = "hiding";
 			break;
 		case TH_INTER:
 		case TH_SEEK:
-			phase = "Seeking";
+			phase = "seeking";
 			break;
 		default:
 			return y;
@@ -2948,22 +2946,22 @@ static float CG_DrawTreasureHuntTimer( float y ) {
 			} 
 			switch ( cg.warmupCount ) {
 				case 0:
-					cw = 28;
+					cw = 10;
 					break;
 				case 1:
-					cw = 24;
+					cw = 10;
 					break;
 				case 2:
-					cw = 20;
+					cw = 10;
 					break;
 				default:
-					cw = 16;
+					cw = 10;
 					break;
 			}
 
 
 			w = CG_DrawStrlen( st );
-			CG_DrawStringExt( 320 - CG_HeightToWidth(w * (float)cw/2.0), 70, st, colorWhite,
+			CG_DrawStringExt( 320 - CG_HeightToWidth(w * (float)cw/2.0), 33, st, colorWhite,
 					qfalse, qtrue, (int)CG_HeightToWidth(cw), (int)(cw * 1.5), 0 );
 		}
 	}
@@ -3383,7 +3381,7 @@ void CG_DrawEliminationStatus(void) {
 	if (cg.elimLastPlayerTime && cg.elimLastPlayerTime + 3000 > cg.time) {
 		int w;
 		float *c;
-		s = "You are the chosen one!";
+		s = "you are the chosen one";
 		c = CG_FadeColor( cg.elimLastPlayerTime, 3000);
 		w = CG_HeightToWidth(BIGCHAR_WIDTH * CG_DrawStrlen(s));
 		xx = ( SCREEN_WIDTH - w) / 2.0;
@@ -4902,9 +4900,9 @@ static void CG_DrawReady ( void ) {
 		return;
 
 	if ( cg.readyMask & ( 1 << cg.snap->ps.clientNum ) ) {
-		s = "^2You are ready!";
+		s = "^2ready";
 	} else {
-		s = "^1Type \\ready to ready up!";
+		s = "^1\\ready";
 	}
 
 	char_height = 15;
@@ -4934,13 +4932,13 @@ static void CG_DrawQueue ( void ) {
 
 	switch (cg.spectatorGroup) {
 		case SPECTATORGROUP_QUEUED:
-			s = "Waiting to auto-join";
+			s = "waiting to auto-join";
 			break;
 		case SPECTATORGROUP_QUEUED_BLUE:
-			s = S_COLOR_BLUE "Waiting to join blue";
+			s = S_COLOR_BLUE "waiting to join blue";
 			break;
 		case SPECTATORGROUP_QUEUED_RED:
-			s = S_COLOR_RED "Waiting to join red";
+			s = S_COLOR_RED "waiting to join red";
 			break;
 		default:
 			return;
@@ -5045,9 +5043,9 @@ static void CG_DrawDisconnect( void ) {
 	}
 
 	// also add text in center of screen
-	s = "Connection Interrupted"; // bk 010215 - FIXME
+	s = "connection interrupted"; // bk 010215 - FIXME
 	w = CG_DrawStrlen( s ) * BIGCHAR_WIDTH;
-	CG_DrawBigString( 320 - w/2, 100, s, 1.0F);
+	CG_DrawBigString( 320 - w/2, 111, s, 1.0F);
 
 	// blink the icon
 	if ( ( cg.time >> 9 ) & 1 ) {
@@ -5363,15 +5361,15 @@ static void CG_DrawCenter1FctfString( void ) {
     switch(status)
     {
         case 2:
-            line = va("Red has the flag!");
+            line = va("red has the flag");
             color = colorRed;
             break;
         case 3:
-            line = va("Blue has the flag!");
+            line = va("blue has the flag");
             color = colorBlue;
             break;
         case 4:
-            line = va("Flag dropped!");
+            line = va("flag dropped");
             color = colorWhite;
             break;
         default:
@@ -5423,10 +5421,10 @@ static void CG_DrawCenterDDString( void ) {
         return; //No team is dominating
     
     if(statusA == TEAM_BLUE) {
-        line = va("Blue scores in %i",(cgs.timetaken+10*1000-cg.time)/1000+1);
+        line = va("blue scores in %i",(cgs.timetaken+10*1000-cg.time)/1000+1);
         color = colorBlue;
     } else if(statusA == TEAM_RED) {
-        line = va("Red scores in %i",(cgs.timetaken+10*1000-cg.time)/1000+1);
+        line = va("red scores in %i",(cgs.timetaken+10*1000-cg.time)/1000+1);
         color = colorRed;
     } else {
         lastDDSec = -100;
@@ -6126,7 +6124,7 @@ static void CG_DrawSpectator(void) {
 		s = S_COLOR_GREEN "ESC" S_COLOR_WHITE "->" S_COLOR_GREEN "JOIN" S_COLOR_WHITE " to play.";
 	}
 	CG_DrawTinyScoreString(320 - (CG_DrawStrlen(s)*SCORETINYCHAR_WIDTH)/2, 458, s, 1.0F);
-	s = "Help: " S_COLOR_GREEN "\\help" S_COLOR_WHITE " or " S_COLOR_GREEN "\\doc" S_COLOR_WHITE " or visit "
+	s = "help: " S_COLOR_GREEN "\\help" S_COLOR_WHITE " or " S_COLOR_GREEN "\\doc" S_COLOR_WHITE " or visit "
 	       	S_COLOR_CYAN "https://ratmod.github.io";
 	CG_DrawTinyScoreString(320 - (CG_DrawStrlen(s)*SCORETINYCHAR_WIDTH)/2, 468, s, 1.0F);
 }
@@ -6162,7 +6160,7 @@ static void CG_DrawVote(void) {
 #else
 	s = va("VOTE(%i):%s yes:%i no:%i", sec, cgs.voteString, cgs.voteYes, cgs.voteNo );
 	//CG_DrawSmallString( 0, 58, s, 1.0F );
-	CG_DrawSmallString( SCREEN_WIDTH/2 - (CG_DrawStrlen(s)*SMALLCHAR_WIDTH)/2, 10, s, 1.0F );
+	CG_DrawSmallString( SCREEN_WIDTH/2 - (CG_DrawStrlen(s)*SMALLCHAR_WIDTH)/2, 22, s, 1.0F );
 #endif
 }
 
@@ -6214,7 +6212,7 @@ static qboolean CG_DrawThawing(void) {
 	}
 
 	thawFrac = (float)(frozenState >> 2)/0xff;
-	s = va("Thawing: %i%%", (int)(thawFrac * 100));
+	s = va("thawing: %i%%", (int)(thawFrac * 100));
 	w = CG_DrawStrlen( s ) * SMALLCHAR_WIDTH;
 	CG_DrawSmallStringColor(320-w/2,350, s, colorYellow);
 
@@ -6311,18 +6309,18 @@ static qboolean CG_DrawScoreboard( void ) {
 			&& (cgs.gametype < GT_CTF_ELIMINATION || cgs.gametype > GT_LMS) ) {
 		if (cgs.gametype == GT_ELIMINATION) {
 			if (cg.respawnTime > 0 && cg.respawnTime > cg.time) {
-				s = va("Respawn in: %2.2f",((double)cg.respawnTime-(double)cg.time)/1000.0);
+				s = va("respawn in: %2.2f",((double)cg.respawnTime-(double)cg.time)/1000.0);
 				w = CG_DrawStrlen( s ) * SMALLCHAR_WIDTH;
 				CG_DrawSmallStringColor(320-w/2,350, s, colorYellow);
 			}
 		} else if (cg.respawnTime>cg.time) {
-			s = va("Respawn in: %2.2f",((double)cg.respawnTime-(double)cg.time)/1000.0);
+			s = va("respawn in: %2.2f",((double)cg.respawnTime-(double)cg.time)/1000.0);
 			w = CG_DrawStrlen( s ) * SMALLCHAR_WIDTH;
 			CG_DrawSmallStringColor(320-w/2,400, s, colorYellow);
 		} else {
-			s = va("Click FIRE to respawn");
+			s = va("click fire to respawn");
 			w = CG_DrawStrlen( s ) * SMALLCHAR_WIDTH;
-			CG_DrawSmallStringColor(320-w/2,400, "Click FIRE to respawn", colorGreen);
+			CG_DrawSmallStringColor(320-w/2,400, "click fire to respawn", colorGreen);
 		}
         }
 	if (cg_ratScoreboard.integer) {
@@ -6517,10 +6515,10 @@ static void CG_DrawWarmup( void ) {
 		if (cgs.voteTime) {
 			return;
 		}
-		s = "Waiting for players";		
+		s = "waiting for players";
 		w = CG_DrawStrlen( s ) * MEDIUMCHAR_WIDTH;
 		//CG_DrawBigString(320 - w / 2, 24, s, 1.0F);
-		CG_DrawMediumString(320 - w / 2, 10, s, 0.75F);
+		CG_DrawMediumString(320 - w / 2, 30, s, 0.6F);
 		cg.warmupCount = 0;
 		return;
 	}
@@ -6602,7 +6600,7 @@ static void CG_DrawWarmup( void ) {
 		cg.warmup = 0;
 		sec = 0;
 	}
-	s = va( "Starts in: %i", sec + 1 );
+	s = va( "%i", sec + 1 );
 	if ( sec != cg.warmupCount ) {
 		cg.warmupCount = sec;
 		switch ( sec ) {
@@ -6624,25 +6622,25 @@ static void CG_DrawWarmup( void ) {
 #endif
 	switch ( cg.warmupCount ) {
 	case 0:
-		cw = 28;
+		cw = 10;
 #ifdef MISSIONPACK
 		scale = 0.54f;
 #endif
 		break;
 	case 1:
-		cw = 24;
+		cw = 10;
 #ifdef MISSIONPACK
 		scale = 0.51f;
 #endif
 		break;
 	case 2:
-		cw = 20;
+		cw = 10;
 #ifdef MISSIONPACK
 		scale = 0.48f;
 #endif
 		break;
 	default:
-		cw = 16;
+		cw = 10;
 #ifdef MISSIONPACK
 		scale = 0.45f;
 #endif
@@ -6654,8 +6652,7 @@ static void CG_DrawWarmup( void ) {
 		CG_Text_Paint(320 - w / 2, 125, scale, colorWhite, s, 0, 0, ITEM_TEXTSTYLE_SHADOWEDMORE);
 #else
 	w = CG_DrawStrlen( s );
-	CG_DrawStringExt( 320 - w * cw/2, 90, s, colorWhite, 
-			qfalse, qtrue, cw, (int)(cw * 1.5), 0 );
+	CG_DrawStringExt( 320 - w * cw/2, 38, s, colorWhite, qfalse, qtrue, cw, (int)(cw * 1.5), 0 );
 #endif
 }
 
@@ -6680,7 +6677,7 @@ void CG_DrawTimedMenus( void ) {
 
 void CG_DrawEngineSupport(void) {
 	if (CG_BrokenEngine()) {
-		const char *s = "WARNING: Using an unsupported/broken engine.";
+		const char *s = "WARNING: using an unsupported/broken engine";
 		float char_h = 14;
 		float char_w = CG_HeightToWidth(7);
 		float color[4] = { 1.0, 1.0, 0.0, 1.0 };
@@ -6695,7 +6692,7 @@ void CG_DrawEngineSupport(void) {
 			       	char_w,
 				char_h,
 				0);
-		s = "Some features may not work properly.";
+		s = "some features may not work properly";
 		y += char_h*1.5;
 		CG_DrawStringExt( SCREEN_WIDTH * 0.5 - (CG_DrawStrlen(s) * char_w)/2.0,
 			       	y,
@@ -6710,7 +6707,7 @@ void CG_DrawEngineSupport(void) {
 	}
 	if (!CG_SupportsOggVorbis()) {
 		static int drawEngineMessageTime = 0;
-		const char *s = "WARNING: Engine lacks Ogg Vorbis support, some sounds might not play!";
+		const char *s = "WARNING: engine lacks ogg vorbis support, some sounds might not play";
 		float char_h = 12;
 		float char_w = CG_HeightToWidth(6);
 		float color[4] = { 1.0, 1.0, 0.0, 1.0 };
